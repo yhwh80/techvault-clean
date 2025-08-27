@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  wordpress:
+    image: 'wordpress:latest'
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: 'db:3306'
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress_password_2024
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: false
+      WORDPRESS_CONFIG_EXTRA: "define('WP_HOME', 'http://techvaultapp.com');\ndefine('WP_SITEURL', 'http://techvaultapp.com');\n"
+    volumes:
+      - 'wordpress_data:/var/www/html'
+    depends_on:
+      - db
+  db:
+    image: 'mysql:8.0'
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_2024
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress_password_2024
+    volumes:
+      - 'db_data:/var/lib/mysql'
+volumes:
+  wordpress_data: null
+  db_data: null
